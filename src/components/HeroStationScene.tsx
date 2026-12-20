@@ -66,7 +66,7 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
     <div
       data-hero-media
       onMouseLeave={() => setActiveId(null)}
-      className="relative mt-10 overflow-hidden rounded-sm border border-[#18181b]/20 bg-[#18181b] aspect-[16/9] sm:mt-14"
+      className="relative mt-8 overflow-hidden rounded-sm border border-[#18181b]/20 bg-[#18181b] aspect-[16/9] sm:mt-14"
     >
       {/* Спільний контейнер для синхронного паралаксу порожнього залу й сцен стрижки */}
       <div
@@ -87,7 +87,7 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
           </div>
         )}
 
-        {/* Суто декоративна плавна поява та зникнення людей на 3 кріслах */}
+        {/* Суто декоративна плавна поява та зникнення людей на 3 кріслах (лише для desktop із курсором) */}
         {STATION_SCENES.map((scene) => {
           const isActive = activeId === scene.id;
 
@@ -100,7 +100,7 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
                 WebkitMaskImage: scene.maskGradient,
                 maskImage: scene.maskGradient,
               }}
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ease-in-out will-change-[opacity] ${
+              className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-500 ease-in-out will-change-[opacity] [@media(hover:hover)_and_(pointer:fine)]:block ${
                 isActive ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -117,18 +117,22 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
         })}
       </div>
 
-      {/* Невидимі декоративні зони наведення на 3 крісла */}
+      {/* Невидимі декоративні зони наведення на 3 крісла (вимкнено на тач-пристроях) */}
       {STATION_SCENES.map((scene) => (
         <div
           key={`zone-${scene.id}`}
           aria-hidden="true"
           data-station-zone={scene.chairNumber}
-          onMouseEnter={() => setActiveId(scene.id)}
+          onMouseEnter={() => {
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+              setActiveId(scene.id);
+            }
+          }}
           style={{
             left: scene.zoneLeft,
             width: scene.zoneWidth,
           }}
-          className="absolute inset-y-0 z-10"
+          className="absolute inset-y-0 z-10 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
         />
       ))}
 
@@ -145,9 +149,9 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
               isActive ? 'opacity-0' : activeId ? 'opacity-40' : 'opacity-100'
             }`}
           >
-            <span className="relative flex h-8 w-8 items-center justify-center sm:h-9 sm:w-9">
+            <span className="relative flex h-7 w-7 items-center justify-center sm:h-9 sm:w-9">
               <span className="kant-station-pulse absolute inset-0 rounded-sm border border-white/55 bg-white/15" />
-              <span className="relative flex h-7 w-7 items-center justify-center rounded-sm border border-white/80 bg-[#09090b]/78 text-[10px] font-semibold tracking-[0.08em] text-white tabular backdrop-blur-md sm:h-8 sm:w-8 sm:text-[11px]">
+              <span className="relative flex h-6 w-6 items-center justify-center rounded-sm border border-white/80 bg-[#09090b]/78 text-[9px] font-semibold tracking-[0.06em] text-white tabular backdrop-blur-md sm:h-8 sm:w-8 sm:text-[11px] sm:tracking-[0.08em]">
                 {scene.chairNumber}
               </span>
             </span>

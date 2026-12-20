@@ -42,7 +42,7 @@ export default function MagneticButton({
       '(prefers-reduced-motion: reduce)'
     ).matches;
     const isDesktopPointer = window.matchMedia(
-      '(min-width: 1024px) and (pointer: fine)'
+      '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
     ).matches;
 
     if (prefersReducedMotion || !isDesktopPointer) {

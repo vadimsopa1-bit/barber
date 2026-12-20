@@ -34,7 +34,7 @@ export default function SpotlightCard({
 
   const handleMouseMove = (event: MouseEvent<HTMLButtonElement>) => {
     const el = ref.current;
-    if (!el) {
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       return;
     }
     const rect = el.getBoundingClientRect();
@@ -81,7 +81,7 @@ export default function SpotlightCard({
       )}
 
       <div
-        className={`relative z-10 flex h-full w-full flex-col justify-between rounded-[1px] p-7 sm:p-9 transition-colors duration-300 ${
+        className={`relative z-10 flex h-full w-full flex-col justify-between rounded-[1px] p-5 sm:p-9 transition-colors duration-300 ${
           dark
             ? 'bg-[#09090b] text-white'
             : 'bg-white text-[#0a0a0b] group-hover:bg-[#fafafa]'

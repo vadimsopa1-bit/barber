@@ -309,20 +309,20 @@ export default function BookingDrawer({
         aria-modal="true"
         aria-label={mode === 'history' ? 'Мої записи' : 'Запис у барбершоп'}
         data-lenis-prevent
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[500px] flex-col border-l border-[#d4d4d8] bg-[#f4f4f5] shadow-[0_0_70px_rgba(0,0,0,0.22)] transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        className={`absolute inset-y-0 right-0 flex h-full max-h-[100dvh] w-full flex-col border-l border-[#d4d4d8] bg-[#f4f4f5] pt-[env(safe-area-inset-top,0px)] shadow-[0_0_70px_rgba(0,0,0,0.22)] transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:max-w-[500px] ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Верхня шапка панелі */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#dedee3] bg-white px-6 py-4 sm:px-7">
-          <div className="flex items-center gap-6">
+        <div className="flex shrink-0 min-h-[60px] items-center justify-between gap-3 border-b border-[#dedee3] bg-white px-4 sm:min-h-[68px] sm:gap-4 sm:px-7">
+          <div className="flex items-center gap-5 self-stretch sm:gap-6">
             <button
               type="button"
               onClick={() => {
                 setConfirmed(null);
                 onModeChange('book');
               }}
-              className={`relative py-1 text-sm transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[44px] items-center text-sm transition-colors cursor-pointer whitespace-nowrap ${
                 mode === 'book'
                   ? 'font-semibold text-[#0a0a0b]'
                   : 'text-zinc-500 hover:text-[#0a0a0b]'
@@ -332,7 +332,7 @@ export default function BookingDrawer({
               {mode === 'book' && (
                 <span
                   aria-hidden="true"
-                  className="absolute right-0 -bottom-[17px] left-0 h-[2px] bg-[#0a0a0b]"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0a0a0b]"
                 />
               )}
             </button>
@@ -340,7 +340,7 @@ export default function BookingDrawer({
             <button
               type="button"
               onClick={() => onModeChange('history')}
-              className={`relative py-1 text-sm transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex min-h-[44px] items-center text-sm transition-colors cursor-pointer whitespace-nowrap ${
                 mode === 'history'
                   ? 'font-semibold text-[#0a0a0b]'
                   : 'text-zinc-500 hover:text-[#0a0a0b]'
@@ -355,7 +355,7 @@ export default function BookingDrawer({
               {mode === 'history' && (
                 <span
                   aria-hidden="true"
-                  className="absolute right-0 -bottom-[17px] left-0 h-[2px] bg-[#0a0a0b]"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0a0a0b]"
                 />
               )}
             </button>
@@ -366,7 +366,7 @@ export default function BookingDrawer({
             type="button"
             aria-label="Закрити панель"
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#d4d4d8] bg-white text-[#0a0a0b] transition-colors hover:border-[#0a0a0b] hover:bg-[#0a0a0b] hover:text-white cursor-pointer"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#d4d4d8] bg-white text-[#0a0a0b] transition-colors hover:border-[#0a0a0b] hover:bg-[#0a0a0b] hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -376,7 +376,7 @@ export default function BookingDrawer({
         <div
           ref={scrollBodyRef}
           data-lenis-prevent
-          className="flex-1 overflow-y-auto px-6 py-6 sm:px-7"
+          className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6"
         >
           {mode === 'history' ? (
             <div key="history" className="kant-drawer-view">
@@ -428,11 +428,11 @@ export default function BookingDrawer({
                         {booking.serviceNames.join(' · ')}
                       </p>
 
-                      <div className="mt-4 flex items-center gap-5 border-t border-[#f0f0f3] pt-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#f0f0f3] pt-1.5">
                         <button
                           type="button"
                           onClick={() => handleCopyTelegram(booking)}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a0a0b] transition-colors hover:text-zinc-600 cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[#0a0a0b] transition-colors hover:text-zinc-600 cursor-pointer"
                         >
                           <Send className="h-3.5 w-3.5" />
                           <span>Написати в Telegram</span>
@@ -443,7 +443,7 @@ export default function BookingDrawer({
                             onCancelBooking(booking.code);
                             onToast('Запис скасовано, час знову вільний');
                           }}
-                          className="inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-black cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-black cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>Скасувати</span>
@@ -650,7 +650,7 @@ export default function BookingDrawer({
                   3. Дата і час
                 </h3>
 
-                <div className="mt-3 grid grid-cols-7 gap-1.5">
+                <div className="kant-no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory sm:grid sm:grid-cols-7 sm:gap-1.5 sm:overflow-visible sm:pb-0">
                   {days.map((day) => {
                     const active = selectedDate === day.iso;
                     return (
@@ -663,7 +663,7 @@ export default function BookingDrawer({
                           setTimeError(null);
                           setSelectedDate(day.iso);
                         }}
-                        className={`flex flex-col items-center justify-center rounded-sm border py-2.5 transition-colors cursor-pointer ${
+                        className={`flex min-h-[58px] min-w-[54px] shrink-0 snap-start flex-col items-center justify-center rounded-sm border py-2.5 transition-colors cursor-pointer sm:min-h-0 sm:min-w-0 sm:shrink ${
                           active
                             ? 'border-[#09090b] bg-[#09090b] text-white'
                             : 'border-[#d4d4d8] bg-white text-[#0a0a0b] hover:border-[#09090b]'
@@ -695,7 +695,7 @@ export default function BookingDrawer({
                   ) : null}
                 </div>
 
-                <div className="mt-1.5 grid grid-cols-4 gap-2">
+                <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-4">
                   {AVAILABLE_TIME_SLOTS.map((slot) => {
                     const booked = isSlotBooked(
                       combinedBookings,
@@ -717,7 +717,7 @@ export default function BookingDrawer({
                           setTimeError(null);
                           setSelectedTime(slot);
                         }}
-                        className={`min-h-[40px] rounded-sm border text-xs font-medium tabular transition-colors ${
+                        className={`min-h-[44px] rounded-sm border text-xs font-medium tabular transition-colors ${
                           booked
                             ? 'cursor-not-allowed border-[#e4e4e7] bg-[#ebebee] text-zinc-400 line-through'
                             : active
@@ -760,7 +760,7 @@ export default function BookingDrawer({
                       setNameError(null);
                       setClientName(e.target.value);
                     }}
-                    className="mt-1.5 h-11 w-full border-b border-[#c4c4cc] bg-transparent text-sm text-[#0a0a0b] placeholder:text-zinc-400 transition-colors focus:border-[#0a0a0b] focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full border-b border-[#c4c4cc] bg-transparent text-base text-[#0a0a0b] placeholder:text-zinc-400 transition-colors focus:border-[#0a0a0b] focus:outline-none sm:text-sm"
                   />
                   {nameError && (
                     <p role="alert" className="mt-1 text-xs font-medium text-[#9f2f2f]">
@@ -785,7 +785,7 @@ export default function BookingDrawer({
                       setContactError(null);
                       setClientContact(e.target.value);
                     }}
-                    className="mt-1.5 h-11 w-full border-b border-[#c4c4cc] bg-transparent text-sm text-[#0a0a0b] placeholder:text-zinc-400 transition-colors focus:border-[#0a0a0b] focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full border-b border-[#c4c4cc] bg-transparent text-base text-[#0a0a0b] placeholder:text-zinc-400 transition-colors focus:border-[#0a0a0b] focus:outline-none sm:text-sm"
                   />
                   {contactError && (
                     <p role="alert" className="mt-1 text-xs font-medium text-[#9f2f2f]">
@@ -812,20 +812,20 @@ export default function BookingDrawer({
 
         {/* Закріплена нижня панель підтвердження */}
         {mode === 'book' && !confirmed && (
-          <div className="border-t border-[#dedee3] bg-white px-6 py-4 sm:px-7">
+          <div className="shrink-0 border-t border-[#dedee3] bg-white px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:px-7 sm:py-4">
             {submitError && (
               <p role="alert" className="mb-3 text-xs font-medium text-[#9f2f2f]">
                 {submitError}
               </p>
             )}
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs text-zinc-500 tabular">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
+                <p className="truncate text-xs text-zinc-500 tabular">
                   {summary.count > 0
                     ? `${summary.services[0].name} · ${formatDuration(summary.totalDurationMin)}`
                     : 'Оберіть послугу'}
                 </p>
-                <p className="font-[var(--font-display)] text-lg font-semibold text-[#0a0a0b] tabular">
+                <p className="font-[var(--font-display)] text-lg font-semibold text-[#0a0a0b] tabular whitespace-nowrap">
                   {formatPriceUah(summary.totalPriceUah)}
                 </p>
               </div>
@@ -834,7 +834,7 @@ export default function BookingDrawer({
                 type="submit"
                 form="kant-booking-form"
                 disabled={submitting}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm bg-[#09090b] px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#09090b] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 cursor-pointer whitespace-nowrap sm:px-6 sm:text-xs sm:tracking-[0.12em]"
               >
                 {submitting ? (
                   <>

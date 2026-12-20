@@ -41,8 +41,11 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
+    const isTouchDevice = window.matchMedia(
+      '(hover: none), (pointer: coarse)'
+    ).matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isTouchDevice) {
       ScrollTrigger.refresh();
       return;
     }

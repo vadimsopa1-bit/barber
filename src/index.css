@@ -62,9 +62,16 @@
   body {
     background-color: var(--kant-bg);
     color: var(--kant-ink);
-    min-height: 100svh;
+    min-height: 100dvh;
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 
   h1,
@@ -107,6 +114,15 @@ html.lenis body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.kant-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.kant-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Архітектурна сітка для hero та темної секції контактів */
@@ -238,8 +254,25 @@ html.lenis body {
   z-index: 1;
 }
 
-.kant-spotlight-card:hover::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .kant-spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .kant-spotlight-card::before {
+    display: none;
+  }
+
+  .kant-border-beam {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .kant-shimmer-beam {
+    display: none;
+  }
 }
 
 /* Повага до налаштувань зменшення руху */
