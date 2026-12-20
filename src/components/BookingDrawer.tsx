@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Check, Loader2, Send, Trash2, X } from 'lucide-react';
 import {
   MASTERS,
@@ -8,9 +8,15 @@ import {
   STUDIO_INFO,
   formatDuration,
   formatPriceUah,
-  submitBooking,
   summarizeSelectedServices,
 } from '@/src/lib/mock-data';
+import {
+  BookingApiError,
+  fetchBookedSlots,
+  mergeBookedSlots,
+  submitBooking,
+  type BookedSlot,
+} from '@/src/lib/api';
 import {
   ANY_MASTER_ID,
   AVAILABLE_TIME_SLOTS,
@@ -61,11 +67,17 @@ export default function BookingDrawer({
   const [selectedTime, setSelectedTime] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientContact, setClientContact] = useState('');
+  const [honeypotWebsite, setHoneypotWebsite] = useState('');
+
+  const [remoteSlots, setRemoteSlots] = useState<BookedSlot[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsError, setSlotsError] = useState<string | null>(null);
 
   const [serviceError, setServiceError] = useState<string | null>(null);
   const [timeError, setTimeError] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
   const [contactError, setContactError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState<SavedBooking | null>(null);
@@ -74,6 +86,45 @@ export default function BookingDrawer({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const summary = summarizeSelectedServices(SERVICES, selectedServiceIds);
+  const combinedBookings = useMemo(
+    () => mergeBookedSlots(savedBookings, remoteSlots),
+    [savedBookings, remoteSlots]
+  );
+
+  const loadRemoteSlots = useCallback(
+    async (dateIso: string, signal?: AbortSignal) => {
+      setSlotsLoading(true);
+      setSlotsError(null);
+      try {
+        const slots = await fetchBookedSlots(dateIso, signal);
+        setRemoteSlots(slots);
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+        setRemoteSlots([]);
+        setSlotsError('Не вдалося оновити вільний час із сервера.');
+      } finally {
+        if (!signal?.aborted) {
+          setSlotsLoading(false);
+        }
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (!open || mode !== 'book' || confirmed) {
+      return;
+    }
+
+    const controller = new AbortController();
+    void loadRemoteSlots(selectedDate, controller.signal);
+
+    return () => {
+      controller.abort();
+    };
+  }, [open, mode, confirmed, selectedDate, loadRemoteSlots]);
 
   useEffect(() => {
     if (!open || confirmed) {
@@ -82,16 +133,16 @@ export default function BookingDrawer({
 
     const currentBlocked =
       selectedTime &&
-      isSlotBooked(savedBookings, selectedDate, selectedTime, masterId, allMasterIds);
+      isSlotBooked(combinedBookings, selectedDate, selectedTime, masterId, allMasterIds);
 
     if (!selectedTime || currentBlocked) {
       const firstFree = AVAILABLE_TIME_SLOTS.find(
         (slot) =>
-          !isSlotBooked(savedBookings, selectedDate, slot, masterId, allMasterIds)
+          !isSlotBooked(combinedBookings, selectedDate, slot, masterId, allMasterIds)
       );
       setSelectedTime(firstFree ?? '');
     }
-  }, [open, confirmed, selectedDate, masterId, selectedTime, savedBookings, allMasterIds]);
+  }, [open, confirmed, selectedDate, masterId, selectedTime, combinedBookings, allMasterIds]);
 
   useEffect(() => {
     if (!open) {
@@ -100,6 +151,7 @@ export default function BookingDrawer({
       setTimeError(null);
       setNameError(null);
       setContactError(null);
+      setSubmitError(null);
     }
   }, [open]);
 
@@ -144,6 +196,7 @@ export default function BookingDrawer({
     setTimeError(null);
     setNameError(null);
     setContactError(null);
+    setSubmitError(null);
 
     let hasError = false;
 
@@ -154,7 +207,7 @@ export default function BookingDrawer({
 
     const assignedMasterId = selectedTime
       ? pickAvailableMasterId(
-          savedBookings,
+          combinedBookings,
           selectedDate,
           selectedTime,
           masterId,
@@ -189,13 +242,14 @@ export default function BookingDrawer({
     setSubmitting(true);
     try {
       const response = await submitBooking({
-        serviceId: summary.services[0].id,
+        serviceIds: summary.services.map((s) => s.id),
         masterId: assignedMaster.id,
         date: selectedDate,
+        dateLabel: dayObj.label,
         time: selectedTime,
         clientName: clientName.trim(),
-        clientPhone: clientContact.trim(),
-        notes: summary.services.map((s) => s.name).join(', '),
+        clientContact: clientContact.trim(),
+        website: honeypotWebsite,
       });
 
       const record = buildSavedBookingRecord({
@@ -214,13 +268,23 @@ export default function BookingDrawer({
       setConfirmed(record);
       setClientName('');
       setClientContact('');
+      setHoneypotWebsite('');
       scrollBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      setContactError(
-        err instanceof Error
-          ? err.message
-          : 'Не вдалося підтвердити запис. Спробуйте ще раз.'
-      );
+      if (err instanceof BookingApiError && err.isConflict) {
+        const msg =
+          err.message ||
+          'Цей час щойно зайняли. Оберіть інший вільний слот.';
+        setTimeError(msg);
+        setSubmitError(msg);
+        void loadRemoteSlots(selectedDate);
+      } else {
+        setSubmitError(
+          err instanceof Error
+            ? err.message
+            : 'Не вдалося підтвердити запис. Спробуйте ще раз — введені дані збережено.'
+        );
+      }
     } finally {
       setSubmitting(false);
     }
@@ -620,10 +684,21 @@ export default function BookingDrawer({
                   })}
                 </div>
 
-                <div className="mt-4 grid grid-cols-4 gap-2">
+                <div className="mt-4 flex min-h-[16px] items-center justify-between gap-2">
+                  {slotsLoading ? (
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <span>Перевіряємо вільний час...</span>
+                    </span>
+                  ) : slotsError ? (
+                    <span className="text-[11px] text-zinc-500">{slotsError}</span>
+                  ) : null}
+                </div>
+
+                <div className="mt-1.5 grid grid-cols-4 gap-2">
                   {AVAILABLE_TIME_SLOTS.map((slot) => {
                     const booked = isSlotBooked(
-                      savedBookings,
+                      combinedBookings,
                       selectedDate,
                       slot,
                       masterId,
@@ -718,6 +793,18 @@ export default function BookingDrawer({
                     </p>
                   )}
                 </div>
+                <div aria-hidden="true" className="hidden">
+                  <label htmlFor="drawer-company-website">Website</label>
+                  <input
+                    id="drawer-company-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypotWebsite}
+                    onChange={(e) => setHoneypotWebsite(e.target.value)}
+                  />
+                </div>
               </div>
             </form>
           )}
@@ -726,6 +813,11 @@ export default function BookingDrawer({
         {/* Закріплена нижня панель підтвердження */}
         {mode === 'book' && !confirmed && (
           <div className="border-t border-[#dedee3] bg-white px-6 py-4 sm:px-7">
+            {submitError && (
+              <p role="alert" className="mb-3 text-xs font-medium text-[#9f2f2f]">
+                {submitError}
+              </p>
+            )}
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs text-zinc-500 tabular">
