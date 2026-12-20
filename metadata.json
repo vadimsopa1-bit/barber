@@ -1,0 +1,6 @@
+{
+  "name": "КАНТ — Чоловічий барбершоп",
+  "description": "Світлий, сучасний чоловічий барбершоп «КАНТ». Архітектура стилю, точні стрижки, догляд за бородою та спокійна атмосфера.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
