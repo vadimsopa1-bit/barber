@@ -307,7 +307,7 @@ export default function BookingDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label={mode === 'history' ? 'Мої записи' : 'Запис у барбершоп'}
+        aria-label={mode === 'history' ? 'Мої записи' : `Запис у ${STUDIO_INFO.brand}`}
         data-lenis-prevent
         className={`absolute inset-y-0 right-0 flex h-full max-h-[100dvh] w-full flex-col border-l border-[#d4d4d8] bg-[#f4f4f5] pt-[env(safe-area-inset-top,0px)] shadow-[0_0_70px_rgba(0,0,0,0.22)] transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:max-w-[500px] ${
           open ? 'translate-x-0' : 'translate-x-full'
@@ -464,7 +464,7 @@ export default function BookingDrawer({
                 Чекаємо вас, {confirmed.clientName}.
               </h2>
               <p className="mt-2 text-sm text-[#5c5c63]">
-                {STUDIO_INFO.city}, {STUDIO_INFO.address}. Запис закріплено за вами.
+                {STUDIO_INFO.brand} · {STUDIO_INFO.city}, {STUDIO_INFO.address}. Запис підтверджено.
               </p>
 
               <div className="mt-8 space-y-4 rounded-sm border border-[#d4d4d8] bg-white p-6 text-sm">

@@ -179,7 +179,7 @@ export function validateBookingContact(name: string, contact: string): {
 
 export function formatTelegramSummary(booking: SavedBooking): string {
   return [
-    `Вітаю! Запис у КАНТ`,
+    `Вітаю! Запис у ФРЕЙМ ШОП`,
     `Код: ${booking.code}`,
     `Послуги: ${booking.serviceNames.join(', ')}`,
     `Майстер: ${booking.masterName}`,

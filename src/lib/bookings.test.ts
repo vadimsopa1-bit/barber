@@ -126,6 +126,8 @@ test('formatTelegramSummary includes booking code, master, date, and total', () 
   });
 
   const text = formatTelegramSummary(rec);
+  assert.ok(text.includes('ФРЕЙМ ШОП'));
+  assert.ok(!text.includes('КАНТ'));
   assert.ok(text.includes('KNT-4821'));
   assert.ok(text.includes(MASTERS[0].name));
   assert.ok(text.includes('16:00'));

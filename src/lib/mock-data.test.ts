@@ -5,6 +5,7 @@ import {
   MASTERS,
   REVIEWS,
   EXPERIENCE_STEPS,
+  STUDIO_INFO,
   SERVICE_CATEGORY_LABELS,
   filterServicesByCategory,
   formatPriceUah,
@@ -42,6 +43,7 @@ test('contains 3 masters, 3 reviews, and 4 experience steps', () => {
 
   assert.equal(REVIEWS.length, 3);
   assert.equal(EXPERIENCE_STEPS.length, 4);
+  assert.equal(STUDIO_INFO.brand, 'ФРЕЙМ ШОП');
 });
 
 test('formatting helpers return expected UAH and duration strings', () => {

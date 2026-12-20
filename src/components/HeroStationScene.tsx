@@ -76,14 +76,14 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
         {!heroImgFailed ? (
           <img
             src={heroImage}
-            alt="Мінімалістичний зал барбершопу КАНТ: великі квадратні дзеркала, жива зелень та сталеве обладнання"
+            alt="Зал барбершопу ФРЕЙМ ШОП: великі дзеркала, живі рослини та три робочі крісла"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgFailed(true)}
             className="h-full w-full object-cover object-center"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[#e4e4e7] text-sm tracking-[0.14em] text-zinc-600">
-            КАНТ · {STUDIO_INFO.address}
+            ФРЕЙМ ШОП · {STUDIO_INFO.address}
           </div>
         )}
 

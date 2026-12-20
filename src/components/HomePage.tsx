@@ -62,6 +62,7 @@ export default function HomePage() {
   const [drawerMode, setDrawerMode] = useState<DrawerMode>('book');
   const [savedBookings, setSavedBookings] = useState<SavedBooking[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [activeMasterIndex, setActiveMasterIndex] = useState<number | null>(null);
 
   const selectedSummary = summarizeSelectedServices(SERVICES, selectedServiceIds);
 
@@ -71,6 +72,38 @@ export default function HomePage() {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
+    };
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px), (hover: none)');
+    let intervalId: number | null = null;
+
+    const stopCycle = () => {
+      if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    const syncCycle = () => {
+      stopCycle();
+      if (mediaQuery.matches) {
+        setActiveMasterIndex(0);
+        intervalId = window.setInterval(() => {
+          setActiveMasterIndex((prev) => ((prev ?? -1) + 1) % MASTERS.length);
+        }, 2000);
+      } else {
+        setActiveMasterIndex(null);
+      }
+    };
+
+    syncCycle();
+    mediaQuery.addEventListener('change', syncCycle);
+
+    return () => {
+      stopCycle();
+      mediaQuery.removeEventListener('change', syncCycle);
     };
   }, []);
 
@@ -245,9 +278,9 @@ export default function HomePage() {
               setMobileMenuOpen(false);
               scrollTo(0, 0);
             }}
-            className="inline-flex min-h-[44px] items-center font-[var(--font-display)] text-lg font-bold uppercase tracking-[0.22em] text-[#0a0a0b] whitespace-nowrap shrink-0 sm:text-2xl sm:tracking-[0.28em]"
+            className="inline-flex min-h-[44px] items-center font-[var(--font-display)] text-[15px] font-bold uppercase tracking-[0.14em] text-[#0a0a0b] whitespace-nowrap shrink-0 sm:text-2xl sm:tracking-[0.26em]"
           >
-            КАНТ
+            ФРЕЙМ ШОП
           </a>
 
           <nav
@@ -293,7 +326,7 @@ export default function HomePage() {
             <MagneticButton
               shimmerTone="light"
               onClick={() => openBookingDrawer({ mode: 'book' })}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#09090b] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-zinc-800 cursor-pointer whitespace-nowrap shrink-0 sm:min-h-[46px] sm:px-7 sm:text-[13px] sm:tracking-[0.12em]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#09090b] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-200 hover:bg-zinc-800 cursor-pointer whitespace-nowrap shrink-0 sm:min-h-[46px] sm:px-7 sm:text-[13px] sm:tracking-[0.12em]"
             >
               Записатися
             </MagneticButton>
@@ -359,7 +392,7 @@ export default function HomePage() {
       </header>
 
       <main id="top">
-        {/* Hero з архітектурною сіткою та монохромною подачею */}
+        {/* Hero */}
         <section className="relative overflow-hidden">
           <div
             aria-hidden="true"
@@ -372,7 +405,7 @@ export default function HomePage() {
                 <h1 className="font-[var(--font-display)] text-[clamp(2.25rem,10.2vw,2.85rem)] font-semibold leading-[0.98] tracking-[-0.042em] text-[#09090b] sm:text-[clamp(2.85rem,6.8vw,6rem)] sm:leading-[0.97] sm:tracking-[-0.045em]">
                   <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
                     <span data-hero-mask className="block will-change-transform">
-                      Форма, яка
+                      Стрижка, що
                     </span>
                   </span>
                   <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -385,8 +418,8 @@ export default function HomePage() {
 
               <div className="flex flex-col items-start lg:col-span-4 lg:pb-2">
                 <p className="max-w-[34ch] text-[15px] leading-relaxed text-[#52525b] sm:text-base">
-                  Стрижка, борода або все разом. Чіткі лінії, спокійний ритм і
-                  професійний інструмент у центрі Києва.
+                  Стрижка, борода або все разом. Рівні лінії, хороші майстри й
+                  спокійна обстановка в центрі Києва.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7 sm:gap-6">
@@ -458,7 +491,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3 основні послуги — строгі архітектурні Spotlight-картки */}
+        {/* 3 основні послуги */}
         <section
           id="services"
           data-fade-up
@@ -467,7 +500,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-                Прайс-лист
+                Ціни
               </p>
               <h2 className="mt-2 font-[var(--font-display)] text-[clamp(1.9rem,8.5vw,2.4rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#09090b] sm:text-[clamp(2.1rem,4.2vw,3.5rem)]">
                 <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -478,7 +511,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-[38ch] text-sm leading-relaxed text-[#52525b]">
-              Три формати без зайвих позицій. Обери потрібний і забронюй зручний час.
+              Три основні послуги без зайвої води. Обери потрібну та запишись на зручний час.
             </p>
           </div>
 
@@ -588,7 +621,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-[36ch] text-sm leading-relaxed text-[#52525b]">
-                Троє спеціалістів, яким можна довірити форму без довгих пояснень.
+                Троє майстрів, яким не треба довго пояснювати, що ти хочеш.
               </p>
             </div>
 
@@ -596,14 +629,26 @@ export default function HomePage() {
               {MASTERS.map((master, index) => {
                 const portraitUrl = MASTER_PORTRAITS[master.id];
                 const isFailed = failedMasterImgs[master.id] || !portraitUrl;
+                const isAutoActive = activeMasterIndex === index;
 
                 return (
-                  <article key={master.id} className="group flex flex-col">
-                    <div className="relative overflow-hidden rounded-sm border border-[#d4d4d8] bg-[#e4e4e7] aspect-[3/4]">
+                  <article
+                    key={master.id}
+                    data-master-card
+                    data-active={isAutoActive ? 'true' : 'false'}
+                    className="group flex flex-col"
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-sm border bg-[#e4e4e7] aspect-[3/4] transition-[border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-[#09090b] ${
+                        isAutoActive
+                          ? 'border-[#09090b] shadow-[0_14px_34px_rgba(9,9,11,0.14)]'
+                          : 'border-[#d4d4d8]'
+                      }`}
+                    >
                       {!isFailed ? (
                         <img
                           src={portraitUrl}
-                          alt={`${master.name} — ${master.role.toLowerCase()} барбершопу КАНТ`}
+                          alt={`${master.name} — ${master.role.toLowerCase()} барбершопу ФРЕЙМ ШОП`}
                           referrerPolicy="no-referrer"
                           onError={() =>
                             setFailedMasterImgs((prev) => ({
@@ -611,7 +656,9 @@ export default function HomePage() {
                               [master.id]: true,
                             }))
                           }
-                          className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                          className={`h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${
+                            isAutoActive ? 'scale-[1.03]' : ''
+                          }`}
                         />
                       ) : (
                         <div className="flex h-full w-full items-end justify-between p-6">
@@ -620,12 +667,6 @@ export default function HomePage() {
                           </span>
                         </div>
                       )}
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-3 left-3 rounded-sm bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-white backdrop-blur-sm tabular"
-                      >
-                        0{index + 1}
-                      </span>
                     </div>
 
                     <div className="mt-5 flex flex-1 flex-col">
@@ -645,10 +686,16 @@ export default function HomePage() {
                           onClick={() =>
                             openBookingDrawer({ masterId: master.id, mode: 'book' })
                           }
-                          className="group/btn flex min-h-[48px] w-full items-center justify-between border-t border-[#d4d4d8] pt-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#09090b] transition-colors hover:border-[#09090b] cursor-pointer sm:pt-4"
+                          className={`group/btn flex min-h-[48px] w-full items-center justify-between border-t pt-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#09090b] transition-colors duration-700 hover:border-[#09090b] group-hover:border-[#09090b] cursor-pointer sm:pt-4 ${
+                            isAutoActive ? 'border-[#09090b]' : 'border-[#d4d4d8]'
+                          }`}
                         >
                           <span>Записатися до майстра</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                          <ArrowRight
+                            className={`h-4 w-4 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/btn:translate-x-1 group-hover:translate-x-1 ${
+                              isAutoActive ? 'translate-x-1' : ''
+                            }`}
+                          />
                         </button>
                       </div>
                     </div>
@@ -669,7 +716,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-                  Репутація
+                  Оцінки
                 </p>
                 <h2 className="mt-2 font-[var(--font-display)] text-[clamp(1.85rem,8vw,2.2rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#09090b] sm:text-[clamp(2rem,3.6vw,3rem)]">
                   <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -710,7 +757,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Темна архітектурна секція контактів та фінальне запрошення */}
+        {/* Темна секція контактів та запису */}
         <section
           id="contacts"
           data-fade-up
@@ -726,12 +773,12 @@ export default function HomePage() {
               <h2 className="font-[var(--font-display)] text-[clamp(2rem,9.2vw,2.6rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-[clamp(2.4rem,5.4vw,4.75rem)] sm:leading-[1.02]">
                 <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
                   <span data-mask-reveal className="block will-change-transform">
-                    Заходь оновити
+                    Записуйся
                   </span>
                 </span>
                 <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
                   <span data-mask-reveal className="block will-change-transform text-zinc-400">
-                    форму.
+                    на стрижку.
                   </span>
                 </span>
               </h2>
@@ -752,7 +799,7 @@ export default function HomePage() {
                   {STUDIO_INFO.address}
                 </p>
                 <p className="mt-1 text-sm text-zinc-400">
-                  {STUDIO_INFO.city}, історичний центр
+                  {STUDIO_INFO.city}, центр
                 </p>
               </div>
 
@@ -808,12 +855,12 @@ export default function HomePage() {
         }`}
       >
         <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-3 px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500 sm:flex-row sm:items-center sm:px-10">
-          <p>© КАНТ Барбершоп</p>
+          <p>© {STUDIO_INFO.brand}</p>
           <p>{STUDIO_INFO.city}, {STUDIO_INFO.address}</p>
         </div>
       </footer>
 
-      {/* Плаваюча нижня панель (темне скло, сувора геометрія) */}
+      {/* Плаваюча нижня панель */}
       <div
         aria-live="polite"
         data-testid="selected-services-bar"
