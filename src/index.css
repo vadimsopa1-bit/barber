@@ -2,50 +2,42 @@
 
 /*
  * «ФРЕЙМ ШОП» — Чоловічий барбершоп
- * Чорний, графіт, сталевий сірий та білий.
+ * Строгий редакційний мінімалізм: #F5F4F0, #EAE8E3, #111111.
  */
 
 @theme {
   /* Основні поверхні та текст */
-  --color-bg: #f4f4f5;
-  --color-surface: #ffffff;
-  --color-surface-muted: #e9e9ec;
-  --color-ink: #0a0a0b;
-  --color-ink-muted: #5c5c63;
-  --color-line: #dedee3;
+  --color-bg: #f5f4f0;
+  --color-surface: #f5f4f0;
+  --color-surface-muted: #eae8e3;
+  --color-ink: #111111;
+  --color-ink-muted: #5a5854;
+  --color-line: rgba(17, 17, 17, 0.12);
 
   /* Монохромні акценти */
-  --color-accent: #0a0a0b;
-  --color-accent-hover: #27272a;
-  --color-accent-soft: #eaecef;
-
-  /* Темні контрастні секції */
-  --color-obsidian: #0b0b0c;
-  --color-graphite: #151518;
-  --color-dark-line: #26262a;
-  --color-dark-muted: #a1a1aa;
+  --color-accent: #111111;
+  --color-accent-hover: #262626;
+  --color-accent-soft: #eae8e3;
 
   /* Шрифтові пари */
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Анімаційні криві */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-
   /* Радіуси */
-  --radius-card: 1.25rem;
-  --radius-inner: 0.75rem;
+  --radius-card: 0.25rem;
+  --radius-inner: 0.125rem;
 }
 
 :root {
   color-scheme: light;
-  --kant-bg: #f4f4f5;
-  --kant-surface: #ffffff;
-  --kant-ink: #0a0a0b;
-  --kant-ink-muted: #5c5c63;
-  --kant-line: #dedee3;
-  --kant-accent: #0a0a0b;
-  --kant-accent-hover: #27272a;
+  --kant-bg: #f5f4f0;
+  --kant-surface: #f5f4f0;
+  --kant-muted-bg: #eae8e3;
+  --kant-ink: #111111;
+  --kant-ink-muted: #5a5854;
+  --kant-line: rgba(17, 17, 17, 0.12);
+  --kant-accent: #111111;
+  --kant-accent-hover: #262626;
 }
 
 @layer base {
@@ -84,12 +76,12 @@
   }
 
   ::selection {
-    background-color: #0a0a0b;
-    color: #ffffff;
+    background-color: #111111;
+    color: #f5f4f0;
   }
 
   :focus-visible {
-    outline: 2px solid #0a0a0b;
+    outline: 2px solid #111111;
     outline-offset: 2px;
   }
 }
@@ -116,6 +108,10 @@ html.lenis body {
   font-variant-numeric: tabular-nums;
 }
 
+.editorial-bw-portrait {
+  filter: grayscale(100%) contrast(1.06) brightness(0.96);
+}
+
 .kant-no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -125,99 +121,11 @@ html.lenis body {
   display: none;
 }
 
-/* Архітектурна сітка для hero та темної секції контактів */
-.kant-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(10, 10, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 11, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.kant-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Живе мерехтіння / світловий блік на головних кнопках */
-@keyframes kantShimmerSweep {
-  0% {
-    transform: translate3d(-135%, 0, 0) skewX(-20deg);
-  }
-  100% {
-    transform: translate3d(260%, 0, 0) skewX(-20deg);
-  }
-}
-
-.kant-shimmer-beam {
-  animation: kantShimmerSweep 3.8s var(--ease-editorial) infinite;
-}
-
-/* Обертання світлового контуру навколо виділеної картки */
-@keyframes kantBeamSpin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-.kant-border-beam {
-  animation: kantBeamSpin 7s linear infinite;
-}
-
-/* Мʼякий імпульс на інтерактивних точках крісел у головному фото */
-@keyframes kantStationPulse {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.65;
-  }
-  70% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-
-.kant-station-pulse {
-  animation: kantStationPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-/* Легкий перелив тексту */
-@keyframes kantShinySlide {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-.kant-shiny-label {
-  background: linear-gradient(
-    110deg,
-    #71717a 0%,
-    #0a0a0b 40%,
-    #0a0a0b 55%,
-    #71717a 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: kantShinySlide 5.5s linear infinite;
-}
-
-/* Плавний підйом вмісту вкладок і режимів панелі */
+/* Коротка спокійна поява модалки та вкладок (160ms, ease-out) */
 @keyframes kantRiseIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -226,53 +134,11 @@ html.lenis body {
 }
 
 .kant-tab-panel {
-  animation: kantRiseIn 0.38s var(--ease-editorial) both;
+  animation: kantRiseIn 160ms ease-out both;
 }
 
 .kant-drawer-view {
-  animation: kantRiseIn 0.32s var(--ease-editorial) both;
-}
-
-/* Спотлайт-ефект поверхні картки (оновлюється через CSS-змінні) */
-.kant-spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.kant-spotlight-card::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.32s ease;
-  background: radial-gradient(
-    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--spot-color, rgba(10, 10, 11, 0.06)),
-    transparent 65%
-  );
-  z-index: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .kant-spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .kant-spotlight-card::before {
-    display: none;
-  }
-
-  .kant-border-beam {
-    animation: none;
-    opacity: 0.35;
-  }
-
-  .kant-shimmer-beam {
-    display: none;
-  }
+  animation: kantRiseIn 160ms ease-out both;
 }
 
 /* Повага до налаштувань зменшення руху */
