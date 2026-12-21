@@ -18,8 +18,8 @@ export default function Toast({ message }: ToastProps) {
       }`}
     >
       {message && (
-        <div className="inline-flex max-w-full items-center gap-2.5 rounded-sm bg-[#111111] px-4 py-3 text-center text-xs font-medium uppercase tracking-[0.08em] text-[#f5f4f0] shadow-[0_14px_36px_rgba(17,17,17,0.22)] sm:px-5 sm:whitespace-nowrap">
-          <Check className="h-4 w-4 shrink-0 text-[#eae8e3]" />
+        <div className="inline-flex max-w-full items-center gap-2.5 rounded-sm bg-[#111111] px-4 py-3 text-center text-xs font-medium uppercase tracking-[0.08em] text-[#f5f5f5] shadow-[0_14px_36px_rgba(17,17,17,0.22)] sm:px-5 sm:whitespace-nowrap">
+          <Check className="h-4 w-4 shrink-0 text-[#ebebeb]" />
           <span className="leading-snug">{message}</span>
         </div>
       )}

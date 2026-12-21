@@ -2,26 +2,26 @@
 
 /*
  * «ФРЕЙМ ШОП» — Чоловічий барбершоп
- * Строгий редакційний мінімалізм: #F5F4F0, #EAE8E3, #111111.
+ * Строгий редакційний мінімалізм: #F5F5F5, #EBEBEB, #111111.
  */
 
 @theme {
   /* Основні поверхні та текст */
-  --color-bg: #f5f4f0;
-  --color-surface: #f5f4f0;
-  --color-surface-muted: #eae8e3;
+  --color-bg: #f5f5f5;
+  --color-surface: #f8f8f8;
+  --color-surface-muted: #ebebeb;
   --color-ink: #111111;
-  --color-ink-muted: #5a5854;
+  --color-ink-muted: #575757;
   --color-line: rgba(17, 17, 17, 0.12);
 
   /* Монохромні акценти */
   --color-accent: #111111;
   --color-accent-hover: #262626;
-  --color-accent-soft: #eae8e3;
+  --color-accent-soft: #ebebeb;
 
   /* Шрифтові пари */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
 
   /* Радіуси */
   --radius-card: 0.25rem;
@@ -30,11 +30,11 @@
 
 :root {
   color-scheme: light;
-  --kant-bg: #f5f4f0;
-  --kant-surface: #f5f4f0;
-  --kant-muted-bg: #eae8e3;
+  --kant-bg: #f5f5f5;
+  --kant-surface: #f8f8f8;
+  --kant-muted-bg: #ebebeb;
   --kant-ink: #111111;
-  --kant-ink-muted: #5a5854;
+  --kant-ink-muted: #575757;
   --kant-line: rgba(17, 17, 17, 0.12);
   --kant-accent: #111111;
   --kant-accent-hover: #262626;
@@ -67,17 +67,24 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    letter-spacing: -0.028em;
   }
 
   ::selection {
     background-color: #111111;
-    color: #f5f4f0;
+    color: #f5f5f5;
   }
 
   :focus-visible {

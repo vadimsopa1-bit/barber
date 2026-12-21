@@ -13,7 +13,7 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
   return (
     <div
       data-hero-media
-      className="relative mt-8 overflow-hidden rounded-sm aspect-[16/9] sm:mt-12"
+      className="relative h-[clamp(260px,32vw,380px)] w-full overflow-hidden"
     >
       {!heroImgFailed ? (
         <img
@@ -21,10 +21,10 @@ export default function HeroStationScene({ heroImage }: HeroStationSceneProps) {
           alt="Майстри барбершопу ФРЕЙМ ШОП за роботою"
           referrerPolicy="no-referrer"
           onError={() => setHeroImgFailed(true)}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_42%]"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-[#eae8e3] text-sm tracking-[0.14em] text-[#5a5854]">
+        <div className="flex h-full w-full items-center justify-center bg-[#ebebeb] text-sm tracking-[0.08em] text-[#575757]">
           ФРЕЙМ ШОП · {STUDIO_INFO.address}
         </div>
       )}

@@ -309,12 +309,12 @@ export default function BookingDrawer({
         aria-modal="true"
         aria-label={mode === 'history' ? 'Мої записи' : `Запис у ${STUDIO_INFO.brand}`}
         data-lenis-prevent
-        className={`absolute inset-y-0 right-0 flex h-full max-h-[100dvh] w-full flex-col border-l border-[rgba(17,17,17,0.12)] bg-[#f5f4f0] pt-[env(safe-area-inset-top,0px)] shadow-[0_0_50px_rgba(17,17,17,0.16)] transition-transform duration-[180ms] ease-out sm:max-w-[500px] ${
+        className={`absolute inset-y-0 right-0 flex h-full max-h-[100dvh] w-full flex-col border-l border-[rgba(17,17,17,0.12)] bg-[#f5f5f5] pt-[env(safe-area-inset-top,0px)] shadow-[0_0_50px_rgba(17,17,17,0.16)] transition-transform duration-[180ms] ease-out sm:max-w-[500px] ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Верхня шапка панелі */}
-        <div className="flex shrink-0 min-h-[60px] items-center justify-between gap-3 border-b border-[rgba(17,17,17,0.12)] bg-[#eae8e3] px-4 sm:min-h-[68px] sm:gap-4 sm:px-7">
+        <div className="flex shrink-0 min-h-[60px] items-center justify-between gap-3 border-b border-[rgba(17,17,17,0.12)] bg-[#ebebeb] px-4 sm:min-h-[68px] sm:gap-4 sm:px-7">
           <div className="flex items-center gap-5 self-stretch sm:gap-6">
             <button
               type="button"
@@ -325,7 +325,7 @@ export default function BookingDrawer({
               className={`relative inline-flex min-h-[44px] items-center text-sm transition-colors duration-150 ease-out cursor-pointer whitespace-nowrap ${
                 mode === 'book'
                   ? 'font-semibold text-[#111111]'
-                  : 'text-[#5a5854] hover:text-[#111111]'
+                  : 'text-[#575757] hover:text-[#111111]'
               }`}
             >
               Новий запис
@@ -343,12 +343,12 @@ export default function BookingDrawer({
               className={`relative inline-flex min-h-[44px] items-center text-sm transition-colors duration-150 ease-out cursor-pointer whitespace-nowrap ${
                 mode === 'history'
                   ? 'font-semibold text-[#111111]'
-                  : 'text-[#5a5854] hover:text-[#111111]'
+                  : 'text-[#575757] hover:text-[#111111]'
               }`}
             >
               Мої записи
               {savedBookings.length > 0 && (
-                <span className="ml-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111111] px-1.5 text-[11px] font-medium text-[#f5f4f0] tabular">
+                <span className="ml-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#111111] px-1.5 text-[11px] font-medium text-[#f5f5f5] tabular">
                   {savedBookings.length}
                 </span>
               )}
@@ -366,7 +366,7 @@ export default function BookingDrawer({
             type="button"
             aria-label="Закрити панель"
             onClick={onClose}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[rgba(17,17,17,0.12)] bg-[#f5f4f0] text-[#111111] transition-colors duration-150 ease-out hover:border-[#111111] hover:bg-[#111111] hover:text-[#f5f4f0] cursor-pointer"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[rgba(17,17,17,0.12)] bg-[#f5f5f5] text-[#111111] transition-colors duration-150 ease-out hover:border-[#111111] hover:bg-[#111111] hover:text-[#f5f5f5] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -395,7 +395,7 @@ export default function BookingDrawer({
                   <button
                     type="button"
                     onClick={() => onModeChange('book')}
-                    className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#09090b] px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+                    className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#09090b] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-zinc-800 cursor-pointer"
                   >
                     Обрати час
                   </button>
@@ -504,7 +504,7 @@ export default function BookingDrawer({
                 <button
                   type="button"
                   onClick={() => handleCopyTelegram(confirmed)}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-[#09090b] px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-[#09090b] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-zinc-800 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                   <span>Написати в Telegram</span>
@@ -512,7 +512,7 @@ export default function BookingDrawer({
                 <button
                   type="button"
                   onClick={() => onModeChange('history')}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-sm border border-[#d4d4d8] bg-white px-6 text-xs font-semibold uppercase tracking-[0.12em] text-[#0a0a0b] transition-colors hover:border-[#0a0a0b] cursor-pointer"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-sm border border-[#d4d4d8] bg-white px-6 text-xs font-semibold uppercase tracking-[0.08em] text-[#0a0a0b] transition-colors hover:border-[#0a0a0b] cursor-pointer"
                 >
                   Переглянути всі записи
                 </button>
@@ -528,7 +528,7 @@ export default function BookingDrawer({
             >
               {/* Крок 1: 3 чіткі послуги */}
               <div>
-                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0b]">
+                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.08em] text-[#0a0a0b]">
                   1. Послуга
                 </h3>
 
@@ -592,7 +592,7 @@ export default function BookingDrawer({
 
               {/* Крок 2: Майстер */}
               <div>
-                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0b]">
+                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.08em] text-[#0a0a0b]">
                   2. Майстер
                 </h3>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -639,7 +639,7 @@ export default function BookingDrawer({
 
               {/* Крок 3: Дата і час */}
               <div>
-                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0b]">
+                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.08em] text-[#0a0a0b]">
                   3. Дата і час
                 </h3>
 
@@ -733,7 +733,7 @@ export default function BookingDrawer({
 
               {/* Крок 4: Контакти */}
               <div className="space-y-4">
-                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.14em] text-[#0a0a0b]">
+                <h3 className="font-[var(--font-display)] text-xs font-semibold uppercase tracking-[0.08em] text-[#0a0a0b]">
                   4. Контакти
                 </h3>
 
@@ -827,7 +827,7 @@ export default function BookingDrawer({
                 type="submit"
                 form="kant-booking-form"
                 disabled={submitting}
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#09090b] px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 cursor-pointer whitespace-nowrap sm:px-6 sm:text-xs sm:tracking-[0.12em]"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#09090b] px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 cursor-pointer whitespace-nowrap sm:px-6 sm:text-xs sm:tracking-[0.08em]"
               >
                 {submitting ? (
                   <>
