@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -80,8 +80,11 @@ export default function HomePage() {
 
     const syncCycle = () => {
       stopCycle();
+      if (drawerOpen) {
+        return;
+      }
       if (mediaQuery.matches) {
-        setActiveMasterIndex(0);
+        setActiveMasterIndex((prev) => prev ?? 0);
         intervalId = window.setInterval(() => {
           setActiveMasterIndex((prev) => ((prev ?? -1) + 1) % MASTERS.length);
         }, 2000);
@@ -97,7 +100,7 @@ export default function HomePage() {
       stopCycle();
       mediaQuery.removeEventListener('change', syncCycle);
     };
-  }, []);
+  }, [drawerOpen]);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -145,6 +148,10 @@ export default function HomePage() {
     setDrawerMode(options?.mode ?? 'book');
     setDrawerOpen(true);
   };
+
+  const handleCloseDrawer = useCallback(() => {
+    setDrawerOpen(false);
+  }, []);
 
   const handleBookingCreated = (booking: SavedBooking) => {
     setSavedBookings((prev) => {
@@ -613,7 +620,7 @@ export default function HomePage() {
         open={drawerOpen}
         mode={drawerMode}
         onModeChange={setDrawerMode}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
         selectedServiceIds={selectedServiceIds}
         onSelectService={handleSelectService}
         masterId={bookingMasterId}

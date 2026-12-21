@@ -83,7 +83,13 @@ export default function BookingDrawer({
   const [confirmed, setConfirmed] = useState<SavedBooking | null>(null);
 
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const summary = summarizeSelectedServices(SERVICES, selectedServiceIds);
   const combinedBookings = useMemo(
@@ -162,7 +168,7 @@ export default function BookingDrawer({
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -170,15 +176,20 @@ export default function BookingDrawer({
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
 
-    window.setTimeout(() => {
-      closeButtonRef.current?.focus();
+    const focusTimer = window.setTimeout(() => {
+      const active = document.activeElement;
+      if (active && drawerRef.current?.contains(active)) {
+        return;
+      }
+      closeButtonRef.current?.focus({ preventScroll: true });
     }, 60);
 
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const handleCopyTelegram = async (booking: SavedBooking) => {
     const text = formatTelegramSummary(booking);
@@ -305,6 +316,7 @@ export default function BookingDrawer({
 
       {/* Права монохромна Drawer-панель */}
       <aside
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label={mode === 'history' ? 'Мої записи' : `Запис у ${STUDIO_INFO.brand}`}
@@ -376,7 +388,7 @@ export default function BookingDrawer({
         <div
           ref={scrollBodyRef}
           data-lenis-prevent
-          className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6"
+          className="flex-1 overflow-y-auto overscroll-contain scroll-pb-20 px-4 pt-5 pb-8 sm:px-7 sm:py-6"
         >
           {mode === 'history' ? (
             <div key="history" className="kant-drawer-view">
@@ -746,7 +758,11 @@ export default function BookingDrawer({
                   </label>
                   <input
                     id="drawer-client-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
+                    autoCapitalize="words"
+                    enterKeyHint="next"
                     placeholder="Олексій"
                     value={clientName}
                     onChange={(e) => {
@@ -771,7 +787,14 @@ export default function BookingDrawer({
                   </label>
                   <input
                     id="drawer-client-contact"
+                    name="contact"
                     type="text"
+                    inputMode="text"
+                    autoComplete="tel"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="done"
                     placeholder="+380 50 123 45 67 або @username"
                     value={clientContact}
                     onChange={(e) => {
